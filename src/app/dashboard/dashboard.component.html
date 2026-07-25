@@ -1,0 +1,28 @@
+<section class="dashboard-shell">
+  <header class="dashboard-header">
+    <div>
+      <p class="eyebrow">Clinical Dashboard</p>
+      <h1>Operational snapshot</h1>
+      <p class="subtitle">Track activity across your clinic with at-a-glance metrics and recent notices.</p>
+    </div>
+  </header>
+
+  <section class="metrics-grid">
+    <article class="metric-card" *ngFor="let card of cards">
+      <h2>{{ card.value }}</h2>
+      <p>{{ card.label }}</p>
+      <span>{{ card.helpText }}</span>
+    </article>
+  </section>
+
+  <section class="notice-panel">
+    <div class="panel-header">
+      <h2>Today’s priorities</h2>
+      <p>Focus on the most important clinical actions for the day.</p>
+    </div>
+
+    <ul>
+      <li *ngFor="let notice of notices">{{ notice }}</li>
+    </ul>
+  </section>
+</section>

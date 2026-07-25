@@ -1,0 +1,89 @@
+.dashboard-shell {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.dashboard-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin: 0;
+}
+
+.subtitle {
+  color: #4b5563;
+  margin: 0.5rem 0 0 0;
+  max-width: 44rem;
+}
+
+.metrics-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  margin-bottom: 1.75rem;
+}
+
+.metric-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+.metric-card h2 {
+  margin: 0 0 0.75rem 0;
+  font-size: 2rem;
+  color: #111827;
+}
+
+.metric-card p {
+  margin: 0;
+  font-weight: 700;
+  color: #374151;
+}
+
+.metric-card span {
+  display: block;
+  margin-top: 0.75rem;
+  color: #6b7280;
+  font-size: 0.95rem;
+}
+
+.notice-panel {
+  border: 1px solid #e5e7eb;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  background: #f9fafb;
+}
+
+.panel-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: #111827;
+}
+
+.panel-header p {
+  margin: 0.5rem 0 0 0;
+  color: #4b5563;
+}
+
+.notice-panel ul {
+  margin: 1rem 0 0 0;
+  padding-left: 1.25rem;
+  color: #1f2937;
+}
+
+.notice-panel li {
+  margin-bottom: 0.75rem;
+}

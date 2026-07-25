@@ -1,0 +1,40 @@
+<section class="login-shell">
+    <div class="login-card">
+        <div class="brand-block">
+            <div class="brand-icon">✚</div>
+            <div class="badge-row">
+                <span class="status-badge">Sécurisé</span>
+                <span class="status-badge alt">24/7</span>
+            </div>
+            <h1>Clinique Sante Plus</h1>
+            <p>Accédez à votre espace.</p>
+        </div>
+
+        <form class="login-form" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+            <label class="field">
+                <span>Email</span>
+                <input type="email" name="email" formControlName="email" placeholder="prenom.nom@clinique.com"/>
+            </label>
+            <div *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+                <small class="error-message" *ngIf="loginForm.get('email')?.errors?.['required']">L'email est requis.</small>
+                <small class="error-message" *ngIf="loginForm.get('email')?.errors?.['email']">Veuillez entrer un email valide.</small>
+            </div>
+            <label class="checkbox-row">
+                <input type="checkbox" name="rememberMe" formControlName="rememberMe" />
+                <span>Se souvenir de moi</span>
+            </label>
+
+            <button type="submit" [disabled]="isLoading">
+                {{ isLoading ? 'Connexion...' : 'Se connecter' }}
+            </button>
+
+            <p class="message error" *ngIf="errorMessage">{{ errorMessage }}</p>
+            <p class="message success" *ngIf="successMessage">{{ successMessage }}</p>
+        </form>
+
+        <p class="footer-text">Vous avez oublié votre mot de passe ? <a href="#">Réinitialiser</a></p>
+        <p class="footer-text alternate-link">
+          <a routerLink="/dashboard">Voir le tableau de bord</a>
+        </p>
+    </div>
+</section>
