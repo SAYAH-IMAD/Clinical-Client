@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 
 interface DashboardMetric {
   label: string;
@@ -15,6 +16,8 @@ interface DashboardMetric {
   styleUrl: './dashboard.component.css',
 })
 export class DashboardComponent {
+  constructor(private readonly router: Router) {}
+
   cards: DashboardMetric[] = [
     { label: 'Patients Today', value: '72', helpText: 'Active patients in the clinic' },
     { label: 'Appointments', value: '18', helpText: 'Scheduled for today' },
@@ -27,4 +30,12 @@ export class DashboardComponent {
     'Update the daily rounding schedule before 10 AM.',
     'Confirm telehealth appointments with patients in the afternoon.',
   ];
+
+  goToPatientCreation(): void {
+    this.router.navigate(['/patients/new']);
+  }
+
+  goToPatientList(): void {
+    this.router.navigate(['/patients']);
+  }
 }

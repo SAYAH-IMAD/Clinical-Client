@@ -21,6 +21,11 @@
       <p>Focus on the most important clinical actions for the day.</p>
     </div>
 
+    <div class="actions-row">
+      <button type="button" class="primary-action" (click)="goToPatientCreation()">Créer un patient</button>
+      <button type="button" class="primary-action" (click)="goToPatientList()">Voir la liste</button>
+    </div>
+
     <ul>
       <li *ngFor="let notice of notices">{{ notice }}</li>
     </ul>

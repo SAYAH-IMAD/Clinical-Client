@@ -1,0 +1,53 @@
+<section class="patient-list-shell">
+  <header class="list-header">
+    <div>
+      <p class="eyebrow">Patients</p>
+      <h1>Liste des patients</h1>
+      <p class="subtitle">Consultez rapidement les patients enregistrés dans le système.</p>
+    </div>
+
+    <button type="button" class="primary-action" (click)="goToPatientCreation()">Créer un patient</button>
+  </header>
+
+  <section class="toolbar">
+    <input
+      type="text"
+      placeholder="Rechercher un patient"
+      [value]="searchTerm"
+      (input)="onSearchChange($any($event.target).value)"
+    />
+  </section>
+
+  <section class="table-card">
+    <div *ngIf="isLoading" class="empty-state">Chargement des patients…</div>
+    <div *ngIf="errorMessage" class="empty-state empty-state--error">{{ errorMessage }}</div>
+
+    <table *ngIf="!isLoading && !errorMessage">
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Email</th>
+          <th>Téléphone</th>
+          <th>Date de naissance</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let patient of pagedPatients">
+          <td>{{ patient.firstName }} {{ patient.lastName }}</td>
+          <td>{{ patient.email || '—' }}</td>
+          <td>{{ patient.phoneNumber || '—' }}</td>
+          <td>{{ patient.birthDate }}</td>
+          <td>
+            <button type="button" class="edit-action" (click)="goToPatientUpdate(patient.id)">✎</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="pagination" *ngIf="filteredPatients.length > pageSize && !isLoading && !errorMessage">
+    <button type="button" (click)="previousPage()" [disabled]="currentPage === 1">Précédent</button>
+    <span>Page {{ currentPage }} / {{ totalPages }}</span>
+    <button type="button" (click)="nextPage()" [disabled]="currentPage === totalPages">Suivant</button>
+  </div>
+</section>

@@ -1,0 +1,115 @@
+<section class="patient-form-shell">
+  <header class="form-header">
+    <p class="eyebrow">Création de patient</p>
+    <h1>Ajouter un nouveau patient</h1>
+    <p class="subtitle">Remplissez les informations du patient et de son adresse de résidence.</p>
+  </header>
+
+  <div class="feedback-backdrop" *ngIf="feedbackType" (click)="closeFeedback()">
+    <div class="feedback-modal" [ngClass]="feedbackType" role="dialog" aria-live="polite" (click)="$event.stopPropagation()">
+      <div class="feedback-icon">{{ feedbackType === 'success' ? '✓' : '!' }}</div>
+      <h3>{{ feedbackType === 'success' ? 'Succès' : 'Échec' }}</h3>
+      <p>{{ feedbackType === 'success' ? successMessage : errorMessage }}</p>
+      <button type="button" class="modal-close" (click)="closeFeedback()">Fermer</button>
+    </div>
+  </div>
+
+  <form [formGroup]="patientForm" (ngSubmit)="onSubmit()" class="patient-form" [class.is-loading]="isSubmitting" [attr.aria-busy]="isSubmitting">
+    <div class="form-overlay" *ngIf="isSubmitting">
+      <span>Envoi en cours…</span>
+    </div>
+
+    <div class="form-grid">
+      <div class="field-group">
+        <label for="firstName">Prénom</label>
+        <input id="firstName" formControlName="firstName" type="text" placeholder="Prénom" [disabled]="isSubmitting" />
+        <small class="error-text" *ngIf="hasError('firstName', 'required')">Le prénom est obligatoire.</small>
+        <small class="error-text" *ngIf="hasError('firstName', 'pattern')">Le prénom ne doit contenir que des lettres, espaces ou tirets.</small>
+      </div>
+
+      <div class="field-group">
+        <label for="lastName">Nom</label>
+        <input id="lastName" formControlName="lastName" type="text" placeholder="Nom" [disabled]="isSubmitting" />
+        <small class="error-text" *ngIf="hasError('lastName', 'required')">Le nom est obligatoire.</small>
+        <small class="error-text" *ngIf="hasError('lastName', 'pattern')">Le nom ne doit contenir que des lettres, espaces ou tirets.</small>
+      </div>
+
+      <div class="field-group">
+        <label for="birthDate">Date de naissance</label>
+        <input id="birthDate" formControlName="birthDate" type="date" [disabled]="isSubmitting" />
+        <small class="error-text" *ngIf="hasError('birthDate', 'required')">La date de naissance est obligatoire.</small>
+        <small class="error-text" *ngIf="hasError('birthDate', 'futureDate')">La date de naissance ne peut pas être dans le futur.</small>
+        <small class="error-text" *ngIf="hasError('birthDate', 'tooOld')">La date de naissance ne peut pas dépasser 120 ans.</small>
+      </div>
+
+      <div class="field-group">
+        <label for="email">Email</label>
+        <input id="email" formControlName="email" type="email" placeholder="nom@exemple.com" [disabled]="isSubmitting" />
+        <small class="error-text" *ngIf="hasError('email', 'required')">L’email est obligatoire.</small>
+        <small class="error-text" *ngIf="hasError('email', 'email')">Veuillez saisir un email valide.</small>
+      </div>
+
+      <div class="field-group">
+        <label for="securityNumber">Numéro de sécurité</label>
+        <input id="securityNumber" formControlName="securityNumber" type="text" placeholder="Numéro de sécurité" [disabled]="isSubmitting" />
+        <small class="error-text" *ngIf="hasError('securityNumber', 'required')">Le numéro de sécurité est obligatoire.</small>
+        <small class="error-text" *ngIf="hasError('securityNumber', 'pattern')">Utilisez uniquement des lettres, chiffres, tirets ou espaces.</small>
+      </div>
+
+      <div class="field-group">
+        <label for="phoneNumber">Téléphone</label>
+        <input id="phoneNumber" formControlName="phoneNumber" type="tel" placeholder="Téléphone" [disabled]="isSubmitting" />
+        <small class="error-text" *ngIf="hasError('phoneNumber', 'required')">Le téléphone est obligatoire.</small>
+        <small class="error-text" *ngIf="hasError('phoneNumber', 'pattern')">Le téléphone doit contenir au moins 7 chiffres.</small>
+      </div>
+
+      <div class="field-group full-width">
+        <label for="line1">Adresse ligne 1</label>
+        <input id="line1" formControlName="line1" type="text" placeholder="Adresse ligne 1" [disabled]="isSubmitting" />
+        <small class="error-text" *ngIf="hasError('line1', 'required')">L’adresse ligne 1 est obligatoire.</small>
+        <small class="error-text" *ngIf="hasError('line1', 'pattern')">L’adresse contient des caractères non autorisés.</small>
+      </div>
+
+      <div class="field-group full-width">
+        <label for="line2">Adresse ligne 2</label>
+        <input id="line2" formControlName="line2" type="text" placeholder="Adresse ligne 2" [disabled]="isSubmitting" />
+        <small class="error-text" *ngIf="hasError('line2', 'pattern')">L’adresse ligne 2 contient des caractères non autorisés.</small>
+      </div>
+
+      <div class="field-group">
+        <label for="city">Ville</label>
+        <input id="city" formControlName="city" type="text" placeholder="Ville" [disabled]="isSubmitting" />
+        <small class="error-text" *ngIf="hasError('city', 'required')">La ville est obligatoire.</small>
+        <small class="error-text" *ngIf="hasError('city', 'pattern')">La ville ne doit contenir que des lettres, espaces ou tirets.</small>
+      </div>
+
+      <div class="field-group">
+        <label for="postalCode">Code postal</label>
+        <input id="postalCode" formControlName="postalCode" type="text" placeholder="Code postal" [disabled]="isSubmitting" />
+        <small class="error-text" *ngIf="hasError('postalCode', 'required')">Le code postal est obligatoire.</small>
+        <small class="error-text" *ngIf="hasError('postalCode', 'pattern')">Le code postal doit contenir 2 à 20 caractères alphanumériques.</small>
+      </div>
+
+      <div class="field-group">
+        <label for="state">État / Région</label>
+        <input id="state" formControlName="state" type="text" placeholder="État / Région" [disabled]="isSubmitting" />
+        <small class="error-text" *ngIf="hasError('state', 'required')">L’état ou la région est obligatoire.</small>
+        <small class="error-text" *ngIf="hasError('state', 'pattern')">L’état ne doit contenir que des lettres, espaces ou tirets.</small>
+      </div>
+
+      <div class="field-group">
+        <label for="country">Pays</label>
+        <input id="country" formControlName="country" type="text" placeholder="Pays" [disabled]="isSubmitting" />
+        <small class="error-text" *ngIf="hasError('country', 'required')">Le pays est obligatoire.</small>
+        <small class="error-text" *ngIf="hasError('country', 'pattern')">Le pays ne doit contenir que des lettres, espaces ou tirets.</small>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="submit" [disabled]="isSubmitting">
+        {{ isSubmitting ? 'Envoi en cours...' : 'Créer le patient' }}
+      </button>
+    </div>
+
+  </form>
+</section>

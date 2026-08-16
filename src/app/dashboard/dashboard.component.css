@@ -87,3 +87,21 @@
 .notice-panel li {
   margin-bottom: 0.75rem;
 }
+
+.actions-row {
+  margin-top: 1rem;
+}
+
+.primary-action {
+  border: none;
+  border-radius: 0.75rem;
+  padding: 0.8rem 1.1rem;
+  background: #2563eb;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary-action:hover {
+  background: #1d4ed8;
+}

@@ -1,0 +1,92 @@
+<section class="patient-form-shell">
+  <header class="form-header">
+    <p class="eyebrow">Mise à jour de patient</p>
+    <h1>Modifier les informations du patient</h1>
+    <p class="subtitle">Les champs ci-dessous sont préremplis avec les informations du patient sélectionné.</p>
+  </header>
+
+  <form [formGroup]="patientForm" (ngSubmit)="onSubmit()" class="patient-form" [class.is-loading]="isSubmitting" [attr.aria-busy]="isSubmitting">
+    <div class="form-overlay" *ngIf="isSubmitting">
+      <span>Enregistrement en cours…</span>
+    </div>
+
+    <div class="feedback" *ngIf="feedbackType">
+      <p class="feedback--success" *ngIf="feedbackType === 'success'">{{ successMessage }}</p>
+      <p class="feedback--error" *ngIf="feedbackType === 'error'">{{ errorMessage }}</p>
+    </div>
+
+    <div class="form-grid">
+      <div class="field-group">
+        <label for="firstName">Prénom</label>
+        <input id="firstName" formControlName="firstName" type="text" placeholder="Prénom" />
+        <small class="error-text" *ngIf="hasError('firstName', 'required')">Le prénom est obligatoire.</small>
+      </div>
+
+      <div class="field-group">
+        <label for="lastName">Nom</label>
+        <input id="lastName" formControlName="lastName" type="text" placeholder="Nom" />
+        <small class="error-text" *ngIf="hasError('lastName', 'required')">Le nom est obligatoire.</small>
+      </div>
+
+      <div class="field-group">
+        <label for="birthDate">Date de naissance</label>
+        <input id="birthDate" type="date" formControlName="birthDate" />
+        <small class="error-text" *ngIf="hasError('birthDate', 'required')">La date de naissance est obligatoire.</small>
+      </div>
+
+      <div class="field-group">
+        <label for="email">Email</label>
+        <input id="email" type="email" formControlName="email" placeholder="nom@exemple.com" />
+        <small class="error-text" *ngIf="hasError('email', 'required')">L’email est obligatoire.</small>
+        <small class="error-text" *ngIf="hasError('email', 'email')">Veuillez saisir un email valide.</small>
+      </div>
+
+      <div class="field-group">
+        <label for="securityNumber">Numéro de sécurité</label>
+        <input id="securityNumber" formControlName="securityNumber" type="text" placeholder="Numéro de sécurité" />
+      </div>
+
+      <div class="field-group">
+        <label for="phoneNumber">Téléphone</label>
+        <input id="phoneNumber" formControlName="phoneNumber" type="tel" placeholder="Téléphone" />
+      </div>
+
+      <div class="field-group full-width">
+        <label for="line1">Adresse ligne 1</label>
+        <input id="line1" formControlName="line1" type="text" placeholder="Adresse ligne 1" />
+      </div>
+
+      <div class="field-group full-width">
+        <label for="line2">Adresse ligne 2</label>
+        <input id="line2" formControlName="line2" type="text" placeholder="Adresse ligne 2" />
+      </div>
+
+      <div class="field-group">
+        <label for="city">Ville</label>
+        <input id="city" formControlName="city" type="text" placeholder="Ville" />
+      </div>
+
+      <div class="field-group">
+        <label for="postalCode">Code postal</label>
+        <input id="postalCode" formControlName="postalCode" type="text" placeholder="Code postal" />
+      </div>
+
+      <div class="field-group">
+        <label for="state">État / Région</label>
+        <input id="state" formControlName="state" type="text" placeholder="État / Région" />
+      </div>
+
+      <div class="field-group">
+        <label for="country">Pays</label>
+        <input id="country" formControlName="country" type="text" placeholder="Pays" />
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="secondary-action" (click)="goBack()">Retour à la liste</button>
+      <button type="submit" [disabled]="isSubmitting">
+        {{ isSubmitting ? 'Enregistrement...' : 'Enregistrer les modifications' }}
+      </button>
+    </div>
+  </form>
+</section>

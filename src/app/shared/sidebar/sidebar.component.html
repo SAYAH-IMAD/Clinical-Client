@@ -1,0 +1,71 @@
+<aside class="sidebar" [class.sidebar--collapsed]="collapsed" [class.sidebar--blue]="theme === 'blue'">
+  <div class="sidebar__header">
+    <div class="sidebar__logo" aria-label="Application logo">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 3.5c2.5 0 4.6 2 4.6 4.5 0 1.6-.7 3-1.9 3.8l-.7.5V13h-4v-1.7l-.7-.5A4.6 4.6 0 0 1 7.4 8C7.4 5.5 9.5 3.5 12 3.5Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M6.5 16.5c1.5-1.7 3.7-2.7 5.5-2.7s4 1 5.5 2.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <span class="sidebar__app-name" *ngIf="!collapsed">{{ appName }}</span>
+  </div>
+
+  <nav class="sidebar__nav">
+    <button
+      *ngFor="let item of navItems; trackBy: trackByItemId"
+      type="button"
+      class="sidebar__item"
+      [class.sidebar__item--active]="item.id === activeId"
+      (click)="selectItem(item.id)"
+      [attr.aria-current]="item.id === activeId ? 'page' : null"
+      [attr.title]="collapsed ? item.label : null"
+    >
+      <span class="sidebar__item-icon">
+        <ng-container [ngSwitch]="item.icon">
+          <svg *ngSwitchCase="'dashboard'" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+          <svg *ngSwitchCase="'patients'" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M8 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M4 19c0-2.8 2.2-4.5 4-4.5s4 1.7 4 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M14.5 7.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M17 5v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <svg *ngSwitchCase="'plus'" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M12 8.5v7M8.5 12h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <svg *ngSwitchCase="'heart'" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 20s-7-4.3-9.3-8.7C1.2 8 3 5 6.2 5c1.9 0 3.3 1 4 2.4C10.9 6 12.3 5 14.2 5 17.4 5 19.2 8 18 11.3 16.6 15.7 12 20 12 20Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+          <svg *ngSwitchCase="'calendar'" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="4" y="5" width="16" height="15" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M8 3.5v3M16 3.5v3M4 10h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </ng-container>
+      </span>
+
+      <span class="sidebar__item-label" *ngIf="!collapsed">{{ item.label }}</span>
+
+      <span
+        class="sidebar__badge"
+        *ngIf="item.badge"
+        [class.sidebar__badge--dot]="collapsed"
+        aria-hidden="true"
+      ></span>
+    </button>
+  </nav>
+
+  <div class="sidebar__footer">
+    <div class="sidebar__avatar">
+      <img *ngIf="avatarUrl" [src]="avatarUrl" [alt]="userName" />
+      <svg *ngIf="!avatarUrl" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="8.5" r="3.5" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="sidebar__user" *ngIf="!collapsed">
+      <span class="sidebar__user-name">{{ userName }}</span>
+      <span class="sidebar__user-role">{{ userRole }}</span>
+    </div>
+  </div>
+</aside>
